@@ -96,5 +96,10 @@ Only external USB drives are listed, never the startup disk or the ISO's disk.
 `Sources/Core` is the engine, `Sources/App` the interface, and `Sources/CLI` a
 development tool that writes only to disk images.
 
-wimlib is GPLv3 and runs as a separate program; its license and source ship in the app.
+## License
+
+Winboot is free software under the [GNU General Public License, version 3](LICENSE).
+It comes with no warranty. The bundled wimlib is also GPLv3 and runs as a separate
+program; its license and source ship in the app.
+
 Windows is a trademark of Microsoft. Winboot is not affiliated with Microsoft.

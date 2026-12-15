@@ -161,6 +161,8 @@ recoverable with special tools, because formatting does not overwrite them.
 
 ABOUT
 -----
+Winboot is free software under the GNU GPL version 3, with no warranty. Its source
+code is at https://github.com/Siddharth-kosaraju/winboot
 Winboot includes wimlib (https://wimlib.net), free software under the GNU GPL
 version 3. Its license is under Help > Licenses; its full source code is inside
 the app, in Contents/Resources/Licenses.
