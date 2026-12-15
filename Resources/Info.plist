@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key><string>app.winboot.Winboot</string>
+	<key>CFBundleName</key><string>Winboot</string>
+	<key>CFBundleExecutable</key><string>Winboot</string>
+	<key>CFBundleIconFile</key><string>Winboot</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleShortVersionString</key><string>@VERSION@</string>
+	<key>CFBundleVersion</key><string>@VERSION@</string>
+	<key>LSMinimumSystemVersion</key><string>@MIN_MACOS@</string>
+	<key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+	<key>NSHighResolutionCapable</key><true/>
+	<key>NSRemovableVolumesUsageDescription</key><string>Winboot needs this to copy the Windows files onto your USB drive.</string>
+	<key>NSDownloadsFolderUsageDescription</key><string>Winboot needs this to read the Windows ISO you chose.</string>
+	<key>NSDesktopFolderUsageDescription</key><string>Winboot needs this to read the Windows ISO you chose.</string>
+	<key>NSDocumentsFolderUsageDescription</key><string>Winboot needs this to read the Windows ISO you chose.</string>
+</dict>
+</plist>

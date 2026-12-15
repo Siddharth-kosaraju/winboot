@@ -1,0 +1,167 @@
+HOW TO USE WINBOOT @VERSION@
+========================
+
+Winboot turns a USB drive into a Windows installer, using a Windows ISO file.
+Use the drive to install or reinstall Windows on another PC (Intel or AMD).
+
+
+WHAT YOU NEED
+-------------
+* A Mac with macOS 13 (Ventura) or later. Apple Silicon and Intel both work.
+* A USB drive. Use 16 GB or larger; current Windows 11 ISOs do not fit on 8 GB.
+  EVERYTHING ON THE USB DRIVE WILL BE ERASED. Copy off anything you want to keep.
+* A 64-bit (x64) Windows 10 or 11 ISO file. Download it free from Microsoft:
+    Windows 11: https://www.microsoft.com/software-download/windows11
+    Windows 10: https://www.microsoft.com/software-download/windows10ISO
+  On the Windows 11 page, use "Download Windows 11 Disk Image (ISO) for x64
+  devices". Do not choose the Arm64 version.
+
+* About 15 GB of free space on the Mac, for a temporary copy that is deleted
+  afterwards. With less space Winboot still works, but much more slowly.
+* The password of an administrator of the Mac.
+
+Nothing else needs to be installed. Everything Winboot uses is inside the app.
+
+
+STEP 1: INSTALL WINBOOT
+-----------------------
+1. Open the Winboot .dmg file.
+2. Drag Winboot @VERSION@ onto the Applications folder.
+3. Open Winboot @VERSION@ from Applications. The version is in the app's name and
+   window title; move older versions to the Trash.
+
+If macOS says it cannot check Winboot for malware, or that the developer is
+not verified:
+1. Close the message (click Done, not Move to Trash).
+2. Open System Settings > Privacy & Security.
+3. Scroll down to the message about Winboot and click Open Anyway.
+4. Confirm with your password or Touch ID. You only do this once.
+Only do this if you got the .dmg from someone you trust.
+
+
+STEP 2: CREATE THE USB DRIVE
+----------------------------
+1. Plug the USB drive into the Mac.
+2. In Winboot, click Choose ISO and select the Windows ISO file (or drag the
+   file into the window). Winboot checks it and shows the Windows version.
+3. Select the USB drive. Check the name and size carefully.
+4. Leave "Verify the drive afterwards" on, unless you are in a hurry.
+5. Click Create Bootable USB, check the drive in the message, and click
+   Erase and Create.
+6. macOS asks for your password so that "authopen" can make changes. This is
+   macOS's own tool for opening a drive directly. Winboot never sees the
+   password. If macOS asks about files on a removable volume, click Allow.
+7. Wait. Winboot first prepares everything on the Mac (a few minutes), then
+   writes it to the drive in one pass and shows the time left. The speed
+   depends on the drive: for a 9 GB ISO, a USB 2.0 drive can need 15 to 45
+   minutes or more, while a good USB 3 drive in a USB 3 port needs only a few.
+   If you cancel, starting again with the same ISO and drive skips most of
+   what was already written.
+   Do not unplug the drive or close the lid of the Mac.
+8. When Winboot says the drive is ready, it is already ejected. Unplug it.
+
+
+STEP 3: INSTALL WINDOWS ON THE PC
+---------------------------------
+IMPORTANT: A clean install erases the PC's disk. Back up its files first.
+
+1. Turn the PC off and plug in the USB drive.
+2. Turn the PC on and immediately press its boot menu key again and again:
+     Acer      F12            HP         F9 (or Esc, then F9)
+     ASUS      F8 or Esc      Lenovo     F12 (or the Novo button)
+     Dell      F12            MSI        F11
+     Gigabyte  F12            Samsung    F10 or Esc
+   Microsoft Surface: hold Volume Down while you press the Power button.
+   The key can differ between models; check the maker's website if unsure.
+3. Choose the USB drive. If it appears twice, choose the entry with "UEFI".
+4. Follow Windows Setup. When reinstalling on a PC that already had Windows
+   activated, choose "I don't have a product key" and the same edition; it
+   activates itself once online.
+5. When the PC restarts for the first time, do not choose the USB drive again.
+   Unplug it if Setup starts over from the beginning.
+
+
+IF SOMETHING GOES WRONG
+-----------------------
+The USB drive is not in the list
+  Unplug it and plug it into another port, without a hub if possible. Winboot
+  lists only external USB drives. Built-in disks are never shown. SD cards
+  appear only in an external USB card reader.
+
+"The USB drive is in use"
+  Close Finder windows and apps that have files open from the drive.
+
+Writing is slow
+  The drive itself is the limit. Use a USB 3 drive, plugged directly into the
+  Mac rather than into a keyboard or a USB 2.0 hub.
+
+"macOS did not give Winboot permission to write to the USB drive"
+  The password prompt was cancelled, or the account is not an administrator.
+  Start again and enter an administrator's name and password.
+
+"macOS did not allow Winboot to write to the USB drive"
+  Open System Settings > Privacy & Security > Files and Folders, turn on
+  Removable Volumes for Winboot, and try again.
+
+Verification fails
+  The USB drive is probably faulty; try another one. If it fails again,
+  download the ISO again.
+
+The PC does not show the USB drive in its boot menu
+  Open the PC's BIOS/UEFI settings and check that USB boot is enabled and that
+  the boot mode is UEFI, not "Legacy" or "CSM". Very old PCs (roughly before
+  2012) without UEFI cannot start from this drive.
+
+"Secure Boot violation" on the PC
+  Download the newest ISO from Microsoft and create the drive again.
+
+Windows Setup says this PC can't run Windows 11
+  The PC does not meet Microsoft's requirements (TPM 2.0, Secure Boot, a
+  supported processor). Check that TPM and Secure Boot are turned on in the
+  PC's BIOS/UEFI settings, or use a Windows 10 ISO.
+
+Windows Setup shows no disk to install to
+  The PC needs a storage driver (often "Intel RST"). Download it from the PC
+  maker's website, unzip it onto a second USB drive, and click Load driver.
+
+Using the USB drive for normal files again
+  On the Mac, open Disk Utility, select the drive, and click Erase (choose
+  ExFAT to use it on both Mac and Windows).
+
+
+PRIVACY
+-------
+Winboot works fully offline. It contains no networking code: no updates, no
+analytics, no uploads. You can disconnect the Mac from the internet to use it.
+
+While it works, Winboot keeps a temporary copy of the Windows files on the Mac.
+It deletes the copy when it finishes, fails or is cancelled.
+
+It keeps no log, history or settings. When you quit, it deletes the few files
+macOS saves for every app (such as the window position). If Winboot is force
+quit or crashes, it deletes them the next time you open and quit it.
+
+Winboot cannot control what macOS itself records, as it does for every app:
+* macOS's system logs note that apps ran and that drives were connected and
+  formatted. They stay on the Mac, unless you share analytics with Apple.
+  To turn that off: System Settings > Privacy & Security > Analytics &
+  Improvements.
+* If the Mac is online when you first open Winboot, macOS may contact Apple to
+  check the app. Go offline first if you want to avoid this.
+* macOS remembers the permissions you gave Winboot.
+* Your browser's history shows where you downloaded the ISO.
+* The ISO, the .dmg and the app stay where you put them until you delete them.
+
+The USB drive holds only the Windows files and two empty marker files that stop
+macOS from storing its own index and activity log there. It does not contain
+your name or your Mac's name, but the file dates and layout can show that it
+was made on a Mac, and when. Files that were on the drive before may be
+recoverable with special tools, because formatting does not overwrite them.
+
+
+ABOUT
+-----
+Winboot includes wimlib (https://wimlib.net), free software under the GNU GPL
+version 3. Its license is under Help > Licenses; its full source code is inside
+the app, in Contents/Resources/Licenses.
+Windows is a trademark of Microsoft. Winboot is not affiliated with Microsoft.
